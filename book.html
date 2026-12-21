@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한 페이지 클럽 · 독서 모임 안내</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #000;
+    --paper: #fff;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", "바탕", "AppleMyungjo", serif;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--serif); line-height: 1.8;
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* 헤더: 신문 제호(마스트헤드) 느낌 */
+  header { border-bottom: 1px solid var(--ink); }
+  .topline {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.04em;
+    padding: 10px 0; border-bottom: 1px solid var(--ink);
+  }
+  nav {
+    display: flex; justify-content: center; gap: 32px;
+    font-family: var(--sans); font-size: 0.9rem; padding: 10px 0;
+  }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* 섹션 공통 */
+  section { padding: 72px 0; border-bottom: 1px solid var(--ink); }
+  section:last-of-type { border-bottom: none; }
+  /* 이번 달 책 · 모임 방법 · 자주 묻는 질문: 섹션 위에서 제목까지 20px */
+  #book, #how, #faq { padding-top: 20px; }
+  .kicker {
+    font-family: var(--sans); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border-top: 3px solid var(--ink); padding-top: 8px; margin-bottom: 14px;
+    display: inline-block;
+  }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 900; line-height: 1.35; margin-bottom: 28px; }
+
+  /* 히어로 */
+  .hero { text-align: center; padding: 96px 0 88px; }
+  .hero .kicker { border-top: none; padding-top: 0; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 900;
+    line-height: 1.15; letter-spacing: -0.01em;
+  }
+  .hero .lede {
+    max-width: 560px; margin: 24px auto 40px;
+    font-size: 1.1rem; font-style: italic;
+  }
+  .btn {
+    display: inline-block; padding: 14px 40px;
+    border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+    font-family: var(--sans); font-weight: 700; letter-spacing: 0.1em;
+    text-decoration: none; transition: background .2s, color .2s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--paper); color: var(--ink); }
+
+  /* 이번 달 책 */
+  .book { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
+  .cover {
+    aspect-ratio: 2 / 3; border: 2px solid var(--ink);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 20px 18px; text-align: center;
+  }
+  .cover .t { font-size: 1.5rem; font-weight: 900; line-height: 1.3; margin-top: 30%; }
+  .cover .a { font-family: var(--sans); font-size: 0.85rem; border-top: 1px solid var(--ink); padding-top: 10px; }
+  .book h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 4px; }
+  .meta { font-family: var(--sans); font-size: 0.88rem; margin-bottom: 20px; }
+  .book p + p { margin-top: 14px; }
+  .book .body p:first-of-type::first-letter {
+    float: left; font-size: 3.4rem; line-height: 1; font-weight: 900;
+    margin: 6px 10px 0 0;
+  }
+  .facts {
+    margin-top: 28px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  .facts div { padding: 14px 16px; font-family: var(--sans); font-size: 0.9rem; }
+  .facts div + div { border-left: 1px solid var(--ink); }
+  .facts dt { font-size: 0.72rem; letter-spacing: 0.15em; font-weight: 700; }
+  .facts dd { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; }
+
+  /* 모임 방법 3단계 */
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .steps li { padding: 0 28px; }
+  .steps li:first-child { padding-left: 0; }
+  .steps li:last-child { padding-right: 0; }
+  .steps li + li { border-left: 1px solid var(--ink); }
+  .steps .num { font-size: 3rem; font-weight: 900; line-height: 1; }
+  .steps h3 { font-size: 1.2rem; font-weight: 900; margin: 14px 0 8px; }
+
+  /* 자주 묻는 질문 */
+  .faq details { border-top: 1px solid var(--ink); }
+  .faq details:last-child { border-bottom: 1px solid var(--ink); }
+  .faq summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 18px 0; font-size: 1.1rem; font-weight: 700;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: var(--sans); font-weight: 400; font-size: 1.4rem; line-height: 1.2; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { padding: 0 0 20px; max-width: 680px; }
+
+  footer {
+    border-top: 4px double var(--ink);
+    padding: 28px 0 40px; text-align: center;
+    font-family: var(--sans); font-size: 0.82rem;
+  }
+
+  /* 스크롤 등장 효과: JS가 켜져 있을 때만 숨겼다가 보여줌 */
+  .js .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  @media (max-width: 720px) {
+    .topline span:last-child { display: none; }
+    nav { gap: 20px; }
+    .book { grid-template-columns: 1fr; }
+    .cover { max-width: 200px; margin: 0 auto; }
+    .facts { grid-template-columns: 1fr; }
+    .facts div + div { border-left: none; border-top: 1px solid var(--ink); }
+    .steps { grid-template-columns: 1fr; }
+    .steps li { padding: 24px 0; }
+    .steps li + li { border-left: none; border-top: 1px solid var(--ink); }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <span>제12호 · 매달 마지막 토요일 발행</span>
+      <span>동네 독서 모임 소식지</span>
+    </div>
+    <nav>
+      <a href="#book">이번 달 책</a>
+      <a href="#how">모임 방법</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <div class="wrap">
+      <span class="kicker">독서 모임</span>
+      <h1>한 페이지 클럽</h1>
+      <p class="lede">한 달에 한 권, 한 페이지씩 이야기를 나눕니다.<br>책을 다 읽지 못했어도 괜찮습니다.</p>
+      <a href="#how" class="btn">참여 신청</a>
+    </div>
+  </section>
+
+  <section id="book" class="reveal">
+    <div class="wrap">
+      <span class="kicker">이번 달 책</span>
+      <h2>12월에 함께 읽을 책</h2>
+      <div class="book">
+        <div class="cover" aria-hidden="true">
+          <div class="t">소년이<br>온다</div>
+          <div class="a">한강 · 창비</div>
+        </div>
+        <div class="body">
+          <h3>『소년이 온다』</h3>
+          <p class="meta">한강 지음 · 창비 · 2014</p>
+          <p>1980년 5월 광주, 열다섯 살 소년 동호와 그 곁에 있던 사람들의 이야기입니다. 여섯 개의 장이 서로 다른 목소리로 이어지며, 한 사람의 죽음이 남은 이들의 삶에 어떻게 머무는지를 따라갑니다.</p>
+          <p>이번 모임에서는 각자 가장 오래 머문 한 페이지를 골라 와, 그 장면이 왜 마음에 남았는지 이야기합니다.</p>
+          <dl class="facts">
+            <div><dt>일시</dt><dd>12월 26일(토) 오후 3시</dd></div>
+            <div><dt>장소</dt><dd>동네 책방 2층</dd></div>
+            <div><dt>정원</dt><dd>12명</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="reveal">
+    <div class="wrap">
+      <span class="kicker">모임 방법</span>
+      <h2>세 단계면 충분합니다</h2>
+      <ol class="steps">
+        <li>
+          <div class="num">1</div>
+          <h3>신청하기</h3>
+          <p>모임 일주일 전까지 신청해 주세요. 확정되면 안내 문자를 보내 드립니다.</p>
+        </li>
+        <li>
+          <div class="num">2</div>
+          <h3>읽고 한 페이지 고르기</h3>
+          <p>한 달 동안 책을 읽으며 가장 마음에 남은 한 페이지에 표시해 둡니다.</p>
+        </li>
+        <li>
+          <div class="num">3</div>
+          <h3>모여서 이야기하기</h3>
+          <p>두 시간 동안 고른 페이지를 소리 내어 읽고, 돌아가며 생각을 나눕니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal">
+    <div class="wrap faq">
+      <span class="kicker">자주 묻는 질문</span>
+      <h2>궁금한 점이 있으신가요?</h2>
+      <details>
+        <summary>책을 다 못 읽으면 참여할 수 없나요?</summary>
+        <p>아닙니다. 읽은 곳까지의 이야기도 충분히 반갑습니다. 한 페이지만 골라 오셔도 됩니다.</p>
+      </details>
+      <details>
+        <summary>참가비가 있나요?</summary>
+        <p>장소 대여와 음료 비용으로 1회 10,000원을 받고 있습니다. 책은 각자 준비해 주세요.</p>
+      </details>
+      <details>
+        <summary>처음 오는 사람도 괜찮나요?</summary>
+        <p>매달 새로운 분들이 함께합니다. 첫 모임에서는 간단한 자기소개로 시작하니 부담 없이 오세요.</p>
+      </details>
+      <details>
+        <summary>한 번만 참여해도 되나요?</summary>
+        <p>네, 매달 원하는 달만 골라서 신청하실 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">한 페이지 클럽 · 매달 마지막 토요일 오후 3시</div>
+</footer>
+
+<script>
+  // 섹션이 화면에 들어오면 아래에서 위로 부드럽게 나타나게 합니다.
+  const sections = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target); // 한 번 나타나면 계속 보이게
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    sections.forEach((s) => io.observe(s));
+  } else {
+    sections.forEach((s) => s.classList.add('is-visible'));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me · 포근이의 작은 방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FFF9EE;
+    --ivory-deep: #F6EEDC;
+    --cream: #FDF4E3;
+    --brown: #8B5E3C;
+    --brown-dark: #5C3D26;
+    --brown-light: #C49A6C;
+    --blush: #F4B8A8;
+    --text: #4A3728;
+    --radius: 28px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    line-height: 1.75;
+    overflow-x: hidden;
+    background-image: radial-gradient(var(--ivory-deep) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  h1, h2, h3, .jua { font-family: 'Jua', sans-serif; font-weight: 400; color: var(--brown-dark); }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 6vw;
+    background: rgba(255, 249, 238, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px dashed var(--brown-light);
+  }
+  nav .logo { font-family: 'Jua'; font-size: 1.4rem; color: var(--brown); display: flex; align-items: center; gap: 8px; }
+  nav .logo svg { width: 34px; height: 34px; }
+  nav ul { list-style: none; display: flex; gap: 22px; }
+  nav a { color: var(--brown); text-decoration: none; font-family: 'Jua'; font-size: 1.05rem; transition: color .2s; }
+  nav a:hover { color: var(--brown-dark); text-decoration: underline wavy var(--brown-light); }
+
+  section { padding: 90px 6vw; max-width: 1100px; margin: 0 auto; position: relative; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
+    min-height: 82vh; padding-top: 60px;
+  }
+  .hero .hello {
+    display: inline-block; background: var(--brown); color: var(--ivory);
+    padding: 6px 18px; border-radius: 999px; font-family: 'Jua'; font-size: 1rem; margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.25; margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--brown); position: relative; }
+  .hero h1 em::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 14px;
+    background: var(--blush); opacity: .45; z-index: -1; border-radius: 8px;
+  }
+  .hero p { font-size: 1.15rem; margin-bottom: 28px; max-width: 460px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    background: var(--cream); border: 2px solid var(--brown-light); color: var(--brown-dark);
+    padding: 6px 16px; border-radius: 999px; font-size: .95rem;
+  }
+  .hero-char { position: relative; display: flex; justify-content: center; }
+  .hero-char .bubble {
+    position: absolute; top: 0; right: 8%;
+    background: #fff; border: 2.5px solid var(--brown); border-radius: 22px;
+    padding: 10px 18px; font-family: 'Jua'; color: var(--brown); font-size: 1.1rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  .hero-char .bubble::after {
+    content: ''; position: absolute; bottom: -12px; left: 26px;
+    border: 10px solid transparent; border-top-color: var(--brown); border-bottom: 0;
+  }
+  .bear-big { width: min(380px, 80vw); animation: bob 4s ease-in-out infinite; }
+
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes wave { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-18deg); } }
+  @keyframes wag { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+  .wave-arm { transform-origin: 70% 90%; animation: wave 1.4s ease-in-out infinite; }
+  .wag-tail { transform-origin: 0% 100%; animation: wag .5s ease-in-out infinite; }
+
+  /* ---------- section title ---------- */
+  .sec-title { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  .sec-title h2 { font-size: 2.2rem; }
+  .sec-title .paw { width: 36px; height: 36px; fill: var(--brown); }
+  .sec-title small { display: block; font-family: 'Gowun Dodum'; color: var(--brown-light); font-size: 1rem; letter-spacing: .1em; }
+
+  /* ---------- profile card ---------- */
+  .profile {
+    display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center;
+    background: #fff; border-radius: var(--radius); padding: 44px;
+    border: 3px solid var(--brown-light);
+    box-shadow: 10px 10px 0 var(--ivory-deep);
+  }
+  .profile .avatar {
+    background: var(--cream); border-radius: 50%; aspect-ratio: 1; display: flex;
+    align-items: center; justify-content: center; border: 4px dashed var(--brown-light);
+  }
+  .profile .avatar svg { width: 82%; }
+  .info-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 30px; margin-bottom: 22px; }
+  .info-list li { display: flex; gap: 10px; align-items: baseline; border-bottom: 1.5px dotted var(--brown-light); padding-bottom: 6px; }
+  .info-list b { font-family: 'Jua'; font-weight: 400; color: var(--brown); min-width: 64px; }
+  .profile p { font-size: 1.05rem; }
+
+  /* ---------- likes ---------- */
+  .likes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+  .like-card {
+    background: var(--cream); border-radius: var(--radius); padding: 28px 24px;
+    border: 2.5px solid transparent; transition: transform .25s, border-color .25s;
+    text-align: center;
+  }
+  .like-card:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--brown-light); }
+  .like-card .icon { font-size: 2.6rem; margin-bottom: 8px; }
+  .like-card h3 { font-size: 1.35rem; margin-bottom: 6px; }
+  .like-card p { font-size: .98rem; }
+
+  /* ---------- puppy friend strip ---------- */
+  .friend {
+    display: flex; align-items: center; gap: 30px;
+    background: var(--brown); color: var(--ivory); border-radius: var(--radius);
+    padding: 34px 44px; margin-top: 50px;
+  }
+  .friend svg { width: 150px; flex-shrink: 0; }
+  .friend h3 { color: var(--ivory); font-size: 1.6rem; margin-bottom: 6px; }
+
+  /* ---------- timeline ---------- */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 13px; top: 6px; bottom: 6px;
+    border-left: 3px dashed var(--brown-light);
+  }
+  .tl-item { position: relative; margin-bottom: 34px; background: #fff; border-radius: 20px; padding: 20px 26px; border: 2px solid var(--ivory-deep); }
+  .tl-item::before {
+    content: ''; position: absolute; left: -36px; top: 24px; width: 20px; height: 20px;
+    background: var(--brown); border-radius: 50%; border: 4px solid var(--ivory);
+    box-shadow: 0 0 0 2px var(--brown-light);
+  }
+  .tl-item .year { font-family: 'Jua'; color: var(--brown); font-size: 1.1rem; }
+  .tl-item h3 { font-size: 1.25rem; margin: 2px 0 4px; }
+
+  .tl-wrap { display: grid; grid-template-columns: 1fr 240px; gap: 40px; align-items: end; }
+  .tl-wrap .side-char svg { width: 100%; animation: bob 4.5s ease-in-out infinite; }
+
+  /* ---------- TMI ---------- */
+  .tmi { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .tmi-item {
+    display: flex; gap: 14px; align-items: flex-start; background: #fff; padding: 18px 22px;
+    border-radius: 20px; border-left: 6px solid var(--brown);
+  }
+  .tmi-item .q { font-family: 'Jua'; background: var(--brown); color: var(--ivory); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* ---------- contact ---------- */
+  .contact {
+    text-align: center; background: var(--cream); border-radius: 40px;
+    border: 3px dashed var(--brown-light); padding: 60px 30px; margin-bottom: 60px;
+  }
+  .contact svg.duo { width: min(340px, 80vw); margin-bottom: 18px; }
+  .contact h2 { font-size: 2.2rem; margin-bottom: 10px; }
+  .contact p { margin-bottom: 26px; }
+  .btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Jua'; font-size: 1.1rem; text-decoration: none;
+    padding: 12px 28px; border-radius: 999px; transition: transform .2s, box-shadow .2s;
+  }
+  .btn.primary { background: var(--brown); color: var(--ivory); box-shadow: 0 5px 0 var(--brown-dark); }
+  .btn.outline { background: #fff; color: var(--brown); border: 2.5px solid var(--brown); box-shadow: 0 5px 0 var(--brown-light); }
+  .btn:hover { transform: translateY(-3px); }
+  .btn:active { transform: translateY(3px); box-shadow: none; }
+
+  footer { text-align: center; padding: 30px; color: var(--brown-light); font-size: .95rem; }
+
+  /* ---------- floating deco ---------- */
+  .deco { position: absolute; pointer-events: none; opacity: .5; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .hero, .profile, .tl-wrap { grid-template-columns: 1fr; }
+    .hero { text-align: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .tags { justify-content: center; }
+    .profile { padding: 30px 24px; }
+    .profile .avatar { max-width: 220px; margin: 0 auto; }
+    .info-list { grid-template-columns: 1fr; }
+    .friend { flex-direction: column; text-align: center; }
+    .tl-wrap .side-char { max-width: 200px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== reusable SVG symbols ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="paw" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="42" rx="14" ry="12"/>
+      <ellipse cx="14" cy="26" rx="6" ry="8"/>
+      <ellipse cx="25" cy="15" rx="6" ry="8"/>
+      <ellipse cx="39" cy="15" rx="6" ry="8"/>
+      <ellipse cx="50" cy="26" rx="6" ry="8"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 32 32">
+      <path d="M16 28 C 4 19, 2 12, 7 7 C 11 3, 15 6, 16 9 C 17 6, 21 3, 25 7 C 30 12, 28 19, 16 28 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="logo">
+    <!-- mini bear face -->
+    <svg viewBox="0 0 100 100">
+      <circle cx="22" cy="24" r="16" fill="#A9754A"/><circle cx="22" cy="24" r="8" fill="#E8C9A0"/>
+      <circle cx="78" cy="24" r="16" fill="#A9754A"/><circle cx="78" cy="24" r="8" fill="#E8C9A0"/>
+      <circle cx="50" cy="55" r="40" fill="#A9754A"/>
+      <ellipse cx="50" cy="68" rx="18" ry="14" fill="#F3DFC1"/>
+      <circle cx="36" cy="50" r="5" fill="#3B2618"/><circle cx="64" cy="50" r="5" fill="#3B2618"/>
+      <ellipse cx="50" cy="62" rx="6" ry="4.5" fill="#3B2618"/>
+    </svg>
+    포근이의 방
+  </div>
+  <ul>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#likes">좋아하는 것</a></li>
+    <li><a href="#story">이야기</a></li>
+    <li><a href="#tmi">TMI</a></li>
+    <li><a href="#contact">연락하기</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div>
+    <span class="hello">🍯 안녕하세요!</span>
+    <h1>따뜻한 하루를 만드는<br><em>곰돌이</em> 같은 사람,<br>포근이예요</h1>
+    <p>작고 소소한 것에서 행복을 찾는 25살.<br>사람들에게 담요 같은 존재가 되고 싶어요. 천천히, 그래도 꾸준히 — 제 속도로 걸어가는 중이랍니다.</p>
+    <div class="tags">
+      <span class="tag">#25살</span>
+      <span class="tag">#INFP</span>
+      <span class="tag">#카페투어러</span>
+      <span class="tag">#낮잠전문가</span>
+      <span class="tag">#그림그리기</span>
+    </div>
+  </div>
+  <div class="hero-char">
+    <div class="bubble">반가워요! 🤎</div>
+    <!-- BIG BEAR (me) -->
+    <svg class="bear-big" viewBox="0 0 300 340" aria-label="손 흔드는 곰 캐릭터">
+      <!-- shadow -->
+      <ellipse cx="150" cy="328" rx="90" ry="10" fill="#E9DCC3"/>
+      <!-- body -->
+      <ellipse cx="150" cy="250" rx="88" ry="78" fill="#A9754A"/>
+      <ellipse cx="150" cy="262" rx="54" ry="50" fill="#F3DFC1"/>
+      <!-- feet -->
+      <ellipse cx="102" cy="318" rx="30" ry="16" fill="#8B5E3C"/>
+      <ellipse cx="198" cy="318" rx="30" ry="16" fill="#8B5E3C"/>
+      <use href="#paw" x="88" y="306" width="28" height="20" fill="#E8C9A0"/>
+      <use href="#paw" x="184" y="306" width="28" height="20" fill="#E8C9A0"/>
+      <!-- left arm holding heart -->
+      <ellipse cx="78" cy="250" rx="22" ry="34" fill="#A9754A" transform="rotate(20 78 250)"/>
+      <use href="#heart" x="106" y="228" width="50" height="50" fill="#E88A7A"/>
+      <!-- right arm waving -->
+      <g class="wave-arm">
+        <ellipse cx="236" cy="190" rx="22" ry="38" fill="#A9754A" transform="rotate(-25 236 190)"/>
+        <circle cx="248" cy="160" r="12" fill="#E8C9A0"/>
+      </g>
+      <!-- ears -->
+      <circle cx="72" cy="58" r="34" fill="#A9754A"/><circle cx="72" cy="58" r="18" fill="#E8C9A0"/>
+      <circle cx="228" cy="58" r="34" fill="#A9754A"/><circle cx="228" cy="58" r="18" fill="#E8C9A0"/>
+      <!-- head -->
+      <ellipse cx="150" cy="120" rx="98" ry="88" fill="#A9754A"/>
+      <!-- ribbon -->
+      <g transform="translate(210 46) rotate(18)">
+        <path d="M0 0 L-26 -16 L-26 16 Z" fill="#E88A7A"/>
+        <path d="M0 0 L26 -16 L26 16 Z" fill="#E88A7A"/>
+        <circle cx="0" cy="0" r="8" fill="#D9705F"/>
+      </g>
+      <!-- muzzle -->
+      <ellipse cx="150" cy="150" rx="40" ry="30" fill="#F3DFC1"/>
+      <!-- eyes -->
+      <ellipse cx="112" cy="112" rx="9" ry="11" fill="#3B2618"/>
+      <ellipse cx="188" cy="112" rx="9" ry="11" fill="#3B2618"/>
+      <circle cx="115" cy="107" r="3.5" fill="#fff"/><circle cx="191" cy="107" r="3.5" fill="#fff"/>
+      <!-- blush -->
+      <ellipse cx="88" cy="142" rx="16" ry="9" fill="#F4B8A8" opacity=".8"/>
+      <ellipse cx="212" cy="142" rx="16" ry="9" fill="#F4B8A8" opacity=".8"/>
+      <!-- nose & mouth -->
+      <ellipse cx="150" cy="138" rx="12" ry="8" fill="#3B2618"/>
+      <path d="M150 146 Q150 158 138 160 M150 146 Q150 158 162 160" stroke="#3B2618" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="reveal">
+  <div class="sec-title">
+    <svg class="paw"><use href="#paw"/></svg>
+    <h2>저는요 <small>ABOUT ME</small></h2>
+  </div>
+  <div class="profile">
+    <div class="avatar">
+      <!-- reading bear -->
+      <svg viewBox="0 0 200 200">
+        <circle cx="52" cy="46" r="22" fill="#A9754A"/><circle cx="52" cy="46" r="11" fill="#E8C9A0"/>
+        <circle cx="148" cy="46" r="22" fill="#A9754A"/><circle cx="148" cy="46" r="11" fill="#E8C9A0"/>
+        <ellipse cx="100" cy="92" rx="66" ry="58" fill="#A9754A"/>
+        <ellipse cx="100" cy="112" rx="26" ry="19" fill="#F3DFC1"/>
+        <!-- closed happy eyes -->
+        <path d="M66 86 Q74 78 82 86" stroke="#3B2618" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M118 86 Q126 78 134 86" stroke="#3B2618" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="58" cy="106" rx="11" ry="6" fill="#F4B8A8"/>
+        <ellipse cx="142" cy="106" rx="11" ry="6" fill="#F4B8A8"/>
+        <ellipse cx="100" cy="104" rx="8" ry="5.5" fill="#3B2618"/>
+        <path d="M100 110 Q100 118 92 119 M100 110 Q100 118 108 119" stroke="#3B2618" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- book -->
+        <path d="M40 150 L100 160 L160 150 L160 192 L100 200 L40 192 Z" fill="#FFF9EE" stroke="#8B5E3C" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="100" y1="160" x2="100" y2="200" stroke="#8B5E3C" stroke-width="4"/>
+        <circle cx="46" cy="160" r="12" fill="#A9754A"/><circle cx="154" cy="160" r="12" fill="#A9754A"/>
+      </svg>
+    </div>
+    <div>
+      <ul class="info-list">
+        <li><b>이름</b> 포근이 (닉네임)</li>
+        <li><b>나이</b> 25살</li>
+        <li><b>성별</b> 여자</li>
+        <li><b>MBTI</b> INFP</li>
+        <li><b>사는 곳</b> 햇살 잘 드는 작은 방</li>
+        <li><b>최애 음료</b> 꿀 들어간 바닐라라떼</li>
+      </ul>
+      <p>
+        낯을 조금 가리지만, 친해지면 누구보다 수다스러운 사람이에요.
+        귀여운 것, 따뜻한 것, 말랑한 것을 좋아하고 — 좋아하는 사람들에게 작은 손편지를 쓰는 게 취미예요.
+        요즘은 '하루에 하나씩 좋은 일 기록하기'를 하고 있는데, 생각보다 매일 좋은 일이 꽤 많더라고요. 🤎
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIKES ===== -->
+<section id="likes" class="reveal">
+  <div class="sec-title">
+    <svg class="paw"><use href="#paw"/></svg>
+    <h2>좋아하는 것들 <small>MY FAVORITES</small></h2>
+  </div>
+  <div class="likes-grid">
+    <div class="like-card"><div class="icon">☕</div><h3>카페 투어</h3><p>창가 자리, 따뜻한 라떼, 좋아하는 노래. 이 세 가지면 완벽한 오후예요.</p></div>
+    <div class="like-card"><div class="icon">🎨</div><h3>그림 그리기</h3><p>아이패드로 동물 캐릭터를 그려요. 이 페이지의 곰도 저를 닮았답니다!</p></div>
+    <div class="like-card"><div class="icon">📚</div><h3>에세이 읽기</h3><p>잔잔하고 다정한 문장을 좋아해요. 마음에 드는 구절은 꼭 필사해요.</p></div>
+    <div class="like-card"><div class="icon">🧶</div><h3>뜨개질</h3><p>겨울마다 목도리를 하나씩 떠요. 올해는 브라운 체크 무늬에 도전 중!</p></div>
+    <div class="like-card"><div class="icon">🍞</div><h3>빵 탐방</h3><p>동네 빵집 지도를 만드는 중이에요. 소금빵은 언제나 옳아요.</p></div>
+    <div class="like-card"><div class="icon">😴</div><h3>주말 낮잠</h3><p>포근한 이불 속 낮잠은 저만의 최고의 충전 방법이에요.</p></div>
+  </div>
+
+  <div class="friend">
+    <!-- PUPPY friend -->
+    <svg viewBox="0 0 200 180" aria-label="강아지 캐릭터">
+      <ellipse cx="100" cy="172" rx="60" ry="7" fill="#5C3D26" opacity=".4"/>
+      <!-- tail -->
+      <g class="wag-tail" style="transform-origin:150px 130px">
+        <path d="M150 130 Q178 110 172 88" stroke="#F3DFC1" stroke-width="14" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- body -->
+      <ellipse cx="105" cy="138" rx="52" ry="36" fill="#F3DFC1"/>
+      <ellipse cx="72" cy="166" rx="14" ry="9" fill="#F3DFC1"/>
+      <ellipse cx="130" cy="166" rx="14" ry="9" fill="#F3DFC1"/>
+      <!-- head -->
+      <ellipse cx="90" cy="78" rx="54" ry="48" fill="#F3DFC1"/>
+      <!-- floppy ears -->
+      <ellipse cx="42" cy="82" rx="18" ry="32" fill="#C49A6C" transform="rotate(18 42 82)"/>
+      <ellipse cx="138" cy="82" rx="18" ry="32" fill="#C49A6C" transform="rotate(-18 138 82)"/>
+      <!-- eye patch -->
+      <ellipse cx="112" cy="70" rx="16" ry="14" fill="#E2C49E"/>
+      <circle cx="70" cy="72" r="6.5" fill="#3B2618"/><circle cx="110" cy="72" r="6.5" fill="#3B2618"/>
+      <circle cx="72" cy="69" r="2.2" fill="#fff"/><circle cx="112" cy="69" r="2.2" fill="#fff"/>
+      <ellipse cx="58" cy="92" rx="9" ry="5" fill="#F4B8A8"/><ellipse cx="122" cy="92" rx="9" ry="5" fill="#F4B8A8"/>
+      <ellipse cx="90" cy="88" rx="8" ry="5.5" fill="#3B2618"/>
+      <path d="M90 94 Q90 102 82 103 M90 94 Q90 102 98 103" stroke="#3B2618" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M86 103 Q90 114 94 103 Z" fill="#E88A7A"/>
+      <!-- collar -->
+      <path d="M58 116 Q90 130 124 116" stroke="#8B5E3C" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="91" cy="126" r="6" fill="#F0C45A"/>
+    </svg>
+    <div>
+      <h3>제 마음속 단짝, 몽이 🐾</h3>
+      <p>어릴 때부터 꿈꿔온 강아지 친구예요. 언젠가 꼭 진짜 몽이를 만나서 함께 산책하는 게 제 버킷리스트 1번! 기분이 꿀꿀할 땐 몽이처럼 꼬리 흔들며 웃어보려고 해요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section id="story" class="reveal">
+  <div class="sec-title">
+    <svg class="paw"><use href="#paw"/></svg>
+    <h2>나의 작은 이야기 <small>MY STORY</small></h2>
+  </div>
+  <div class="tl-wrap">
+    <div class="timeline">
+      <div class="tl-item"><span class="year">2001</span><h3>세상에 뿅! 등장</h3><p>겨울에 태어나서 그런지 따뜻한 걸 유난히 좋아하게 되었어요.</p></div>
+      <div class="tl-item"><span class="year">2014</span><h3>처음 그린 곰 캐릭터</h3><p>공책 귀퉁이에 그린 곰돌이가 친구들 사이에서 인기 폭발. 그림의 즐거움을 알게 됐어요.</p></div>
+      <div class="tl-item"><span class="year">2020</span><h3>대학 입학 & 첫 자취</h3><p>작은 원룸을 아이보리와 브라운으로 꾸미며 '나만의 공간'의 소중함을 배웠어요.</p></div>
+      <div class="tl-item"><span class="year">2026 · 지금</span><h3>천천히, 나답게</h3><p>좋아하는 걸 꾸준히 하면서, 저를 닮은 캐릭터로 사람들에게 위로를 주는 일을 꿈꾸고 있어요.</p></div>
+    </div>
+    <div class="side-char">
+      <!-- sleepy bear with blanket -->
+      <svg viewBox="0 0 220 240" aria-label="담요 덮은 곰">
+        <text x="150" y="40" font-family="Jua" font-size="22" fill="#C49A6C">z</text>
+        <text x="168" y="22" font-family="Jua" font-size="16" fill="#C49A6C">z</text>
+        <circle cx="58" cy="62" r="22" fill="#A9754A"/><circle cx="58" cy="62" r="11" fill="#E8C9A0"/>
+        <circle cx="162" cy="62" r="22" fill="#A9754A"/><circle cx="162" cy="62" r="11" fill="#E8C9A0"/>
+        <ellipse cx="110" cy="108" rx="66" ry="58" fill="#A9754A"/>
+        <ellipse cx="110" cy="128" rx="26" ry="19" fill="#F3DFC1"/>
+        <path d="M74 102 Q84 110 94 102" stroke="#3B2618" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M126 102 Q136 110 146 102" stroke="#3B2618" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="66" cy="122" rx="11" ry="6" fill="#F4B8A8"/><ellipse cx="154" cy="122" rx="11" ry="6" fill="#F4B8A8"/>
+        <ellipse cx="110" cy="120" rx="8" ry="5.5" fill="#3B2618"/>
+        <ellipse cx="110" cy="134" rx="4" ry="3" fill="#3B2618"/>
+        <!-- blanket -->
+        <path d="M20 160 Q110 140 200 160 L206 232 Q110 244 14 232 Z" fill="#FFF9EE" stroke="#8B5E3C" stroke-width="4" stroke-linejoin="round"/>
+        <g stroke="#E2C49E" stroke-width="6">
+          <line x1="22" y1="190" x2="204" y2="190"/><line x1="18" y1="214" x2="206" y2="214"/>
+          <line x1="70" y1="150" x2="66" y2="238"/><line x1="150" y1="150" x2="154" y2="238"/>
+        </g>
+        <circle cx="70" cy="160" r="13" fill="#A9754A"/><circle cx="150" cy="160" r="13" fill="#A9754A"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TMI ===== -->
+<section id="tmi" class="reveal">
+  <div class="sec-title">
+    <svg class="paw"><use href="#paw"/></svg>
+    <h2>소소한 TMI <small>LITTLE THINGS</small></h2>
+  </div>
+  <div class="tmi">
+    <div class="tmi-item"><span class="q">1</span><p>인형이 침대에 7개 있어요. 전부 이름이 있답니다.</p></div>
+    <div class="tmi-item"><span class="q">2</span><p>민트초코는 아직 화해하지 못했어요. 🙅‍♀️</p></div>
+    <div class="tmi-item"><span class="q">3</span><p>비 오는 날 창문 소리 들으며 일기 쓰는 걸 제일 좋아해요.</p></div>
+    <div class="tmi-item"><span class="q">4</span><p>길에서 강아지를 만나면 무조건 인사해요. 상대가 안 받아줘도요.</p></div>
+    <div class="tmi-item"><span class="q">5</span><p>최애 계절은 늦가을. 니트 입기 딱 좋은 날씨!</p></div>
+    <div class="tmi-item"><span class="q">6</span><p>좌우명은 "느려도 괜찮아, 멈추지만 않으면 돼."</p></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="reveal">
+  <div class="contact">
+    <!-- bear + puppy together -->
+    <svg class="duo" viewBox="0 0 340 170" aria-label="곰과 강아지">
+      <use href="#heart" x="150" y="4" width="40" height="40" fill="#E88A7A"/>
+      <!-- bear -->
+      <circle cx="58" cy="40" r="20" fill="#A9754A"/><circle cx="58" cy="40" r="10" fill="#E8C9A0"/>
+      <circle cx="152" cy="40" r="20" fill="#A9754A"/><circle cx="152" cy="40" r="10" fill="#E8C9A0"/>
+      <ellipse cx="105" cy="85" rx="60" ry="54" fill="#A9754A"/>
+      <ellipse cx="105" cy="104" rx="24" ry="17" fill="#F3DFC1"/>
+      <ellipse cx="82" cy="80" rx="6" ry="7" fill="#3B2618"/><ellipse cx="128" cy="80" rx="6" ry="7" fill="#3B2618"/>
+      <circle cx="84" cy="77" r="2.2" fill="#fff"/><circle cx="130" cy="77" r="2.2" fill="#fff"/>
+      <ellipse cx="66" cy="100" rx="10" ry="5.5" fill="#F4B8A8"/><ellipse cx="144" cy="100" rx="10" ry="5.5" fill="#F4B8A8"/>
+      <ellipse cx="105" cy="97" rx="7" ry="5" fill="#3B2618"/>
+      <path d="M105 102 Q105 110 97 111 M105 102 Q105 110 113 111" stroke="#3B2618" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="105" cy="160" rx="50" ry="22" fill="#A9754A"/>
+      <!-- puppy -->
+      <ellipse cx="236" cy="96" rx="48" ry="44" fill="#F3DFC1"/>
+      <ellipse cx="194" cy="96" rx="15" ry="28" fill="#C49A6C" transform="rotate(16 194 96)"/>
+      <ellipse cx="278" cy="96" rx="15" ry="28" fill="#C49A6C" transform="rotate(-16 278 96)"/>
+      <ellipse cx="254" cy="86" rx="14" ry="12" fill="#E2C49E"/>
+      <path d="M210 88 Q217 81 224 88" stroke="#3B2618" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M246 88 Q253 81 260 88" stroke="#3B2618" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="204" cy="106" rx="8" ry="4.5" fill="#F4B8A8"/><ellipse cx="268" cy="106" rx="8" ry="4.5" fill="#F4B8A8"/>
+      <ellipse cx="235" cy="102" rx="7" ry="5" fill="#3B2618"/>
+      <path d="M231 112 Q235 122 239 112 Z" fill="#E88A7A"/>
+      <path d="M235 107 Q235 113 228 113 M235 107 Q235 113 242 113" stroke="#3B2618" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="236" cy="160" rx="44" ry="20" fill="#F3DFC1"/>
+      <!-- holding paws -->
+      <circle cx="166" cy="140" r="13" fill="#A9754A"/><circle cx="180" cy="142" r="12" fill="#F3DFC1"/>
+    </svg>
+    <h2>친구 해요! 🤎</h2>
+    <p>그림 이야기, 카페 추천, 강아지 사진 — 무엇이든 환영이에요.<br>편하게 말 걸어주세요. 곰처럼 꼬옥 안아드릴게요!</p>
+    <div class="btns">
+      <a class="btn primary" href="#">💌 편지 보내기</a>
+      <a class="btn outline" href="#">🎨 그림 보러가기</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 포근이 · made with 🍯 & 🤎
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 클릭하면 발자국이 톡! 🐾
+  document.addEventListener('click', (ev) => {
+    if (ev.target.closest('a')) return;
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 64 64');
+    s.innerHTML = '<use href="#paw"/>';
+    Object.assign(s.style, {
+      position: 'fixed', left: ev.clientX - 14 + 'px', top: ev.clientY - 14 + 'px',
+      width: '28px', height: '28px', fill: '#C49A6C', pointerEvents: 'none', zIndex: 99,
+      transform: `rotate(${Math.random() * 60 - 30}deg)`, transition: 'opacity 1s, transform 1s'
+    });
+    document.body.appendChild(s);
+    requestAnimationFrame(() => { s.style.opacity = '0'; s.style.transform += ' translateY(-20px) scale(1.3)'; });
+    setTimeout(() => s.remove(), 1000);
+  });
+</script>
+</body>
+</html>
