@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>달빛 다방</title>
+<title>달빛 다방 | 동네 카페</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root {
     --bg: #faf6ef;
@@ -43,10 +44,14 @@
     min-height: 78vh;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     text-align: center; padding: 60px 6vw;
+    /* 글자가 잘 보이도록 사진 위에 어두운 막을 한 겹 덮고,
+       사진이 없거나 못 불러오면 뒤의 그라데이션이 대신 보입니다. */
     background:
-      radial-gradient(circle at 75% 25%, rgba(255, 236, 190, 0.9) 0 60px, transparent 61px),
+      linear-gradient(180deg, rgba(30, 22, 18, 0.55) 0%, rgba(30, 22, 18, 0.35) 50%, rgba(30, 22, 18, 0.6) 100%),
+      url("img/coffee.jpg") center 58% / cover no-repeat, /* 세로 사진이라 차양과 테라스 쪽이 보이게 맞춤 */
       linear-gradient(180deg, #2f2a3d 0%, #5a4a55 55%, #b5764a 100%);
     color: #fff8ee;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   }
   .hero h1 {
     font-size: clamp(2rem, 5vw, 3.6rem);
